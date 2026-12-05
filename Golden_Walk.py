@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 ## WALK ENUMERATION #########################################################
 #############################################################################
 def enum_fib_walk():
-    N = 10
+    N = 29
     counts = Counter()
         
     for k in tqdm(range(2**N), desc = "Enumeratin"):
@@ -56,10 +56,10 @@ def realize():
     sim_ends = []
     for i in tqdm(range(100000), desc = "Simulatin"):
         sim_ends.append(sim_walk())
-            
-    x2s = np.linspace(-3,3,41)
-    x3s = np.linspace(-3,3,401)
-    x4s = np.linspace(-3,3,4001)
+    sim_ends = sim_ends/((np.sqrt(5)-1)/2)
+    x2s = np.linspace(-3,3,401)
+    x3s = np.linspace(-3,3,4001)
+    x4s = np.linspace(-3,3,40001)
     
     # Enumerated endpoints
     g = (np.sqrt(5)-1)/2
@@ -67,17 +67,15 @@ def realize():
     counts = []
     
     for (A,B), count in enum_counts.items():
-        xs.append(A-g*B)
+        xs.append((A-g*B)/g)
         counts.append(count)
+    
     np.savez("walk_results.npz", xs=xs, counts=counts)
     hist1, edges1 = np.histogram(xs, bins = x2s, weights = counts, density = True)
-    hist1 = hist1 / hist1.sum()
     centers1 = 0.5*(edges1[:-1] + edges1[1:])
     hist2, edges2 = np.histogram(xs, bins = x3s, weights = counts, density = True)
-    hist2 = hist2 / hist2.sum()
     centers2 = 0.5*(edges2[:-1] + edges2[1:])
     hist3, edges3 = np.histogram(xs, bins = x4s, weights = counts, density = True)
-    hist3 = hist3 / hist3.sum()
     centers3 = 0.5*(edges3[:-1] + edges3[1:])
     
 
@@ -101,31 +99,31 @@ def realize():
     plt.close() 
     
     # Lol this is terrible
-    counts1, edges1 = np.histogram(sim_ends, bins = x2s, density = True)
-    centers1 = 0.5*(edges1[:-1] + edges1[1:])
-    counts2, edges2 = np.histogram(sim_ends, bins = x3s, density = True)
-    centers2 = 0.5*(edges2[:-1] + edges2[1:])
-    counts3, edges3 = np.histogram(sim_ends, bins = x4s, density = True)
-    centers3 = 0.5*(edges3[:-1] + edges3[1:])
+    # counts1, edges1 = np.histogram(sim_ends, bins = x2s, density = True)
+    # centers1 = 0.5*(edges1[:-1] + edges1[1:])
+    # counts2, edges2 = np.histogram(sim_ends, bins = x3s, density = True)
+    # centers2 = 0.5*(edges2[:-1] + edges2[1:])
+    # counts3, edges3 = np.histogram(sim_ends, bins = x4s, density = True)
+    # centers3 = 0.5*(edges3[:-1] + edges3[1:])
 
-    fig, ax = plt.subplots(1, 3, figsize = (18,4))
-    for a in ax:
-        a.set_xlim(-3, 3)
-    ax[0].plot(centers1, counts1, color="black", linewidth = 0.5)
-    ax[0].set_xlabel(r"x")
-    ax[0].set_ylabel(r"P_g(x)")
-    ax[0].set_title("(a)")
-    ax[1].plot(centers2, counts2, color="black", linewidth = 0.5)
-    ax[1].set_xlabel(r"x")
-    ax[1].set_ylabel(r"P_g(x)")
-    ax[1].set_title("(b)")
-    ax[2].plot(centers3, counts3, '.', markersize = 0.3, color="black")
-    ax[2].set_xlabel(r"x")
-    ax[2].set_ylabel(r"P_g(x)")
-    ax[2].set_title("(c)")
-    plt.tight_layout()
-    plt.savefig("Simulated Walk Pg(x).png")
-    plt.close()     
+    # fig, ax = plt.subplots(1, 3, figsize = (18,4))
+    # for a in ax:
+    #     a.set_xlim(-3, 3)
+    # ax[0].plot(centers1, counts1, color="black", linewidth = 0.5)
+    # ax[0].set_xlabel(r"x")
+    # ax[0].set_ylabel(r"P_g(x)")
+    # ax[0].set_title("(a)")
+    # ax[1].plot(centers2, counts2, color="black", linewidth = 0.5)
+    # ax[1].set_xlabel(r"x")
+    # ax[1].set_ylabel(r"P_g(x)")
+    # ax[1].set_title("(b)")
+    # ax[2].plot(centers3, counts3, '.', markersize = 0.3, color="black")
+    # ax[2].set_xlabel(r"x")
+    # ax[2].set_ylabel(r"P_g(x)")
+    # ax[2].set_title("(c)")
+    # plt.tight_layout()
+    # plt.savefig("Simulated Walk Pg(x).png")
+    # plt.close()     
     
 
 ## MAIN #####################################################################
