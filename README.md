@@ -1,0 +1,3 @@
+# Geometric Random Walk Wth Inverse Golden Ratio
+This project follows *Random walk with shrinking steps* by PL Krapivsky and S Redner (2004), in particular reproducing Figure 5. A geometric random walk takes steps with equal probability, and has step size $\lambda^n$ for step $n$. We let $\lambda= (1-\sqrt{5})/2$, the inverse golden ratio. Numerical error is accounted for by representing the endpoint of each walk using a Fibonacci decomposition, exploiting that $g^2 = 1-g$, so $g^n = (-1)^nF_{n-1}-gF_n$.
+![algorithm for Golden_Walk.py](algorithm.png)
