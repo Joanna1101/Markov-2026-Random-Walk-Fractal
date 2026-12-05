@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 ## WALK ENUMERATION #########################################################
 #############################################################################
 def enum_fib_walk():
-    N = 29
+    N = 10
     counts = Counter()
         
     for k in tqdm(range(2**N), desc = "Enumeratin"):
@@ -27,7 +27,7 @@ def enum_fib_walk():
             B += eps*(-1)**n*Fcur
 
             # Fibonacci update
-            Fnew = Fprev = Fcur
+            Fnew = Fprev + Fcur
             Fprev = Fcur
             Fcur = Fnew
             
@@ -71,11 +71,15 @@ def realize():
         counts.append(count)
     np.savez("walk_results.npz", xs=xs, counts=counts)
     hist1, edges1 = np.histogram(xs, bins = x2s, weights = counts, density = True)
+    hist1 = hist1 / hist1.sum()
     centers1 = 0.5*(edges1[:-1] + edges1[1:])
     hist2, edges2 = np.histogram(xs, bins = x3s, weights = counts, density = True)
+    hist2 = hist2 / hist2.sum()
     centers2 = 0.5*(edges2[:-1] + edges2[1:])
     hist3, edges3 = np.histogram(xs, bins = x4s, weights = counts, density = True)
+    hist3 = hist3 / hist3.sum()
     centers3 = 0.5*(edges3[:-1] + edges3[1:])
+    
 
     fig, ax = plt.subplots(1, 3, figsize = (18,4))
     for a in ax:
